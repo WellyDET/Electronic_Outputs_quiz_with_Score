@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>iGCSE General Outputs Knowledge quiz</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #f6f7fb; color: #111; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px; }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 16px; margin: 14px 0; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  .muted { color:#555; font-size: 13px; line-height:1.4; }
+  .topbar { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+  button { border: 0; border-radius: 10px; padding: 10px 12px; background: #111; color: #fff; cursor:pointer; }
+  button.secondary { background: #e9ebf3; color:#111; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  .qhead { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .qnum { font-weight: 750; }
+  .pill { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: #eef1ff; color:#2b3a89; white-space:nowrap; }
+  .prompt { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; margin-top: 10px; }
+  .prompt img { max-width: 360px; width: 100%; border-radius: 12px; border: 1px solid #e6e7ef; background:#fff; }
+  .opts { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  @media (max-width: 720px) { .opts { grid-template-columns: 1fr; } }
+  label.opt { display:flex; gap: 10px; align-items:flex-start; padding: 10px; border: 1px solid #e6e7ef; border-radius: 12px; cursor:pointer; user-select:none; }
+  label.opt.correct { border-color: #2b8a3e; background: #eefaf1; }
+  label.opt.wrong { border-color: #c92a2a; background: #fff1f1; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px; }
+  .feedback { margin-top: 10px; font-size: 14px; }
+  .feedback.good { color:#2b8a3e; font-weight: 650; }
+  .feedback.bad { color:#c92a2a; font-weight: 650; }
+  details summary { cursor:pointer; }
+
+  .scorefloat { position: fixed; right: 14px; bottom: 14px; background:#fff; border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: 10px 12px; font-size: 13px; color:#111; z-index: 9999; }
+  .scorefloat b { font-weight: 750; }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <div>
+          <h1 id="title"></h1>
+          <div class="muted" id="subtitle"></div>
+          <div class="muted" style="margin-top:10px;">
+            <b>Score:</b> <span id="scoreNow">0</span>/<span id="scoreAttempted">0</span> correct
+            (<span id="scorePct">0</span>%)
+            &nbsp;•&nbsp; <b>Remaining:</b> <span id="scoreRemaining">0</span>
+          </div>
+
+          <div class="muted" style="margin-top:6px;">
+            ✅ Each question is built from a <b>single</b> row: the image + facts are kept together.
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="secondary" id="btnNew">New shuffled quiz</button>
+          <button class="secondary" id="btnReveal">Reveal answers (teacher)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz"></div>
+  </div>
+
+<script>
+const RAW = {"title": "iGCSE General Outputs Knowledge quiz", "subtitle": "46 questions • 1 ID + 1 statements question per output • options shuffle each load • immediate feedback", "questions": [{"kind": "multi", "img": "images/buzzer_2.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Much smaller and more compact than a speaker and can be used in slim electronics like phones/laptops", "Machinery. Aircraft wing flap actuators. Robotics.", "Essentially 7 (or more) LEDS arranged into a pattern that looks like the number 8. By selectivley lighting or not lighting these LEDs, and digit from 0 to 9 can be displayed, and some letters. There are also alphanumeric versions with more LEDs that can do advanced letters, characters Available as stand alone, or combined together. They require a driver chip to operate, or many outputs on a microcontroller.", "Just a DC motor (usually) with an off centre mass attached to it. This causes an imbalance when the motor spins, causing the unit to vibrate.", "Alarms, warning beepers.", "Produces sound from electrical current Can only produce one single tone, and cannot be made to vary it's 'noise'"], "correct": [4, 5], "why": "Answer: Buzzer"}, {"kind": "multi", "img": "images/vibrating_motor_2.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Just a DC motor (usually) with an off centre mass attached to it. This causes an imbalance when the motor spins, causing the unit to vibrate.", "Radios, TVs, PA systems - Anywhere that needs to produce authentic sound", "Produces sound from a varying electrical current. Requires a driver if connecting to a microcontroller. Can produce any sound or tone, though lower quality than speakers.", "A DC motor but with reduction or speed increasing gearbox attached to change to alter speed or toruqe characteristics", "Games console controllers, Smart phones/watches. Provide what is known as 'haptic' feedback (touch rather than sound/light). Also used in machinery and factory processes (e.g. to shake, or agitate chemicals or components on a production line)", "Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,"], "correct": [0, 4], "why": "Answer: Vibrating Motor"}, {"kind": "mcq", "img": "images/solenoid_2.png", "q": "What output component is shown?", "opts": ["LED Matrix Display", "Addressable LED (NeoPixel)", "Brushless Motor", "Solenoid"], "correct": [3], "why": "An Electromagnetic coil is energised by passing current through it, attracts a magnetic component (usually a steel rod ) creating linear movement from DC current They can only produce strong force in one direction (the direction of the magnetic pull) - They are usually returned by a spring, and thus the return force is limited to the spring strength."}, {"kind": "multi", "img": "images/stepper_motor_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Calculators, Phones, Small electronic devices all the way up to TVs.", "Can move in small, incremental 'steps'. Can move to exact angles. Hold positions. Vary speed. Reverse. A very controllable output. Can do continuous 360 Degree rotation Requires a microcontroller and driver circuit to operate. Will only move with specific sequenced pulses of electricity to the right coils in the right order", "3D printers, Machinery. Precision robotics", "An electro magnet, which when energised pulls a switch contact across, completing or breaking a circuit. Has the effect of isolating one circuit from another. Allows a low power circuit to control a high power circuit. Allows DC circuits to interface with AC circuit", "A solenoid, but the linear actuator is attached to a hydraulic or pneumatic valve to control the flow of liquids or air.", "Toys, Machinery, drills - Anything battery powered that requires non-complex motion, but requires a step up in torque or speed beyond what a motor on it's own can provide"], "correct": [1, 2], "why": "Answer: Stepper Motor"}, {"kind": "multi", "img": "images/7_segment_display_3.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Radios, TVs, PA systems - Anywhere that needs to produce authentic sound", "A solenoid, but the linear actuator is attached to a hydraulic or pneumatic valve to control the flow of liquids or air.", "Toys, Machinery, drills - Anything battery powered that requires non-complex motion.", "Basically, RGB, or regular LEDs, but each LED has a unique microcontroller chip connected to a data line with a unique 'address'. This means each LED in a strip, line, grid can be controlled in colour, brightness or sequence by sending data to the LED strip. Has to be used with a microcontroller & code- Won't work without Data. Can produce incredibly advanced lighting patterns, graphics, and displays with code.", "Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,", "Essentially 7 (or more) LEDS arranged into a pattern that looks like the number 8. By selectivley lighting or not lighting these LEDs, and digit from 0 to 9 can be displayed, and some letters. There are also alphanumeric versions with more LEDs that can do advanced letters, characters Available as stand alone, or combined together. They require a driver chip to operate, or many outputs on a microcontroller."], "correct": [4, 5], "why": "Answer: 7-Segment Display"}, {"kind": "multi", "img": "images/solenoid_2.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Passing DC current through a coil of wire generates an electromagnet which can be used to pick up objects", "Car headlights (Halogen, Xenon) - Oven lights (as LEDs wont survive the heat) Heaters for reptile containers. Used to be used for building lighting, but less common now due to efficiency.", "An Electromagnetic coil is energised by passing current through it, attracts a magnetic component (usually a steel rod ) creating linear movement from DC current They can only produce strong force in one direction (the direction of the magnetic pull) - They are usually returned by a spring, and thus the return force is limited to the spring strength.", "Produces rotary movement from DC electrical current. High speed, but low torque. Often need to be coupled with a gearbox Need a driver if used with microcontroller. Can control speed via PWM Cannot pause, or easily turn to a specific angle. Hard", "Door locks on cars. Door locks on electronic safes. Robotics and automated equpment on production lines.", "Small electronics (phone displays, TV pixels, notification light on phone. Disco and stage lighting. Mood lighting. Anywhere multiple colours are required from one light source."], "correct": [2, 4], "why": "Answer: Solenoid"}, {"kind": "mcq", "img": "images/loudspeaker_1.png", "q": "What output component is shown?", "opts": ["Piezo Transducer (speaker)", "Loudspeaker", "DC Motor with reduction gearbox", "Vibrating Motor"], "correct": [1], "why": "Produces sound from a varying electrical current. Requires a driver if connecting to a microcontroller. Can produce any sound or tone."}, {"kind": "multi", "img": "images/electromagnet_2.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Security door locks. Safety door/guard interlock mechanisms on machinery. Scientific equipment (MRI machines) - Scrap yard cranes.", "Robotics, machinery, RC cars.", "Passing DC current through a coil of wire generates an electromagnet which can be used to pick up objects", "Games console controllers, Smart phones/watches. Provide what is known as 'haptic' feedback (touch rather than sound/light). Also used in machinery and factory processes (e.g. to shake, or agitate chemicals or components on a production line)", "Produces sound from electrical current Can only produce one single tone, and cannot be made to vary it's 'noise'", "Alarms, warning beepers."], "correct": [0, 2], "why": "Answer: Electromagnet"}, {"kind": "mcq", "img": "images/solenoid_valve_2.png", "q": "What output component is shown?", "opts": ["DPDT Relay", "Loudspeaker", "DC Motor with reduction gearbox", "Solenoid valve"], "correct": [3], "why": "A solenoid, but the linear actuator is attached to a hydraulic or pneumatic valve to control the flow of liquids or air."}, {"kind": "multi", "img": "images/servo_motor_2.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Can move to specific angles or rotation, but is usually limited to maybe 180 - 250 degrees. A potentiometer is built into the motor and a gearbox which provides positional feedback, low speed and high torque. Require a PWM signal (or a micrcontroler) to provide positional instruction - Cannot just be connected to a battery and work.", "Produces light when DC current passes from anode to cathode. One way only. Brightness can be controlled through PWM. (pulse Width Modulation)", "An Electromagnetic coil is energised by passing current through it, attracts a magnetic component (usually a steel rod ) creating linear movement from DC current They can only produce strong force in one direction (the direction of the magnetic pull) - They are usually returned by a spring, and thus the return force is limited to the spring strength.", "Anywhere light is required. Must use DC current. (AC versions exist, but they have an AC to DC convertor circuit in front of them) Small electronics devices, all the way up to super bright flood lights, car headlights (modern) - Basically everywhere nowadays.", "Car headlights (Halogen, Xenon) - Oven lights (as LEDs wont survive the heat) Heaters for reptile containers. Used to be used for building lighting, but less common now due to efficiency.", "Robotics, machinery, RC cars."], "correct": [0, 5], "why": "Answer: Servo Motor"}, {"kind": "multi", "img": "images/dpdt_relay_3.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Basically, RGB, or regular LEDs, but each LED has a unique microcontroller chip connected to a data line with a unique 'address'. This means each LED in a strip, line, grid can be controlled in colour, brightness or sequence by sending data to the LED strip. Has to be used with a microcontroller & code- Won't work without Data. Can produce incredibly advanced lighting patterns, graphics, and displays with code.", "Used where a low power,voltage or current circuit is required to turn on a high current/voltage circuit and provide electrical isolation. Smart plugs. Machinery attached to low voltage human interfaces. Cars, to control headlights, heated window, indicators and many other systems.", "Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,", "Just a DC motor (usually) with an off centre mass attached to it. This causes an imbalance when the motor spins, causing the unit to vibrate.", "An electro magnet, which when energised pulls a switch contact across, completing or breaking a circuit. Has the effect of isolating one circuit from another. Allows a low power circuit to control a high power circuit. Allows DC circuits to interface with AC circuit", "Produces light output. Very bright, low cost. Can be connected either way round, works with AC/DC circuits Warmer / Softer light tones. Can also be used as a crude heat source Not very energy efficient, produces a lot of waste heat Delicate and can burn out over time Generally cheaper per unit of light output (though LEDs have caught up massivly in recent years"], "correct": [1, 4], "why": "Answer: DPDT Relay"}, {"kind": "mcq", "img": "images/7_segment_display_2.png", "q": "What output component is shown?", "opts": ["Linear Actuator", "DC Motor with reduction gearbox", "7-Segment Display", "Vibrating Motor"], "correct": [2], "why": "Essentially 7 (or more) LEDS arranged into a pattern that looks like the number 8. By selectivley lighting or not lighting these LEDs, and digit from 0 to 9 can be displayed, and some letters. There are also alphanumeric versions with more LEDs that can do advanced letters, characters Available as stand alone, or combined together. They require a driver chip to operate, or many outputs on a microcontroller."}, {"kind": "multi", "img": "images/led_3.jpg", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,", "Advertising displays Club, disco lighting. Modern car headlights (with automatic dimming zones, or selective blanking (Teslas/Mercedes high end)", "Car headlights (Halogen, Xenon) - Oven lights (as LEDs wont survive the heat) Heaters for reptile containers. Used to be used for building lighting, but less common now due to efficiency.", "Anywhere light is required. Must use DC current. (AC versions exist, but they have an AC to DC convertor circuit in front of them) Small electronics devices, all the way up to super bright flood lights, car headlights (modern) - Basically everywhere nowadays.", "Bus and train stop displays. Crude advertising. Traffic / motorway warning signs that change their image depending on conditions.", "Produces light when DC current passes from anode to cathode. One way only. Brightness can be controlled through PWM. (pulse Width Modulation)"], "correct": [3, 5], "why": "Answer: LED"}, {"kind": "mcq", "img": "images/resistive_element_2.png", "q": "What output component is shown?", "opts": ["Brushless Motor", "Resistive Element", "LED Matrix Display", "Solenoid"], "correct": [1], "why": "Essentially a resistor. Restricts the flow of current, and dissipates it as heat (but designed to handle heat)."}, {"kind": "mcq", "img": "images/dc_motor_with_reduction_gearbox_1.png", "q": "What output component is shown?", "opts": ["DC Motor with reduction gearbox", "DPDT Relay", "Linear Actuator", "DC Motor"], "correct": [0], "why": "A DC motor but with reduction or speed increasing gearbox attached to change to alter speed or toruqe characteristics"}, {"kind": "mcq", "img": "images/addressable_led_neopixel_1.png", "q": "What output component is shown?", "opts": ["Electromagnet", "Addressable LED (NeoPixel)", "Brushless Motor", "DC Motor"], "correct": [1], "why": "Basically, RGB, or regular LEDs, but each LED has a unique microcontroller chip connected to a data line with a unique 'address'. This means each LED in a strip, line, grid can be controlled in colour, brightness or sequence by sending data to the LED strip. Has to be used with a microcontroller & code- Won't work without Data. Can produce incredibly advanced lighting patterns, graphics, and displays with code."}, {"kind": "mcq", "img": "images/dc_motor_1.png", "q": "What output component is shown?", "opts": ["Solenoid", "DC Motor", "Stepper Motor", "Filament bulb"], "correct": [1], "why": "Produces rotary movement from DC electrical current. High speed, but low torque. Often need to be coupled with a gearbox Need a driver if used with microcontroller. Can control speed via PWM Cannot pause, or easily turn to a specific angle. Hard"}, {"kind": "mcq", "img": "images/electromagnet_2.png", "q": "What output component is shown?", "opts": ["7-Segment Display", "LED Matrix Display", "Vibrating Motor", "Electromagnet"], "correct": [3], "why": "Passing DC current through a coil of wire generates an electromagnet which can be used to pick up objects"}, {"kind": "mcq", "img": "images/filament_bulb_1.png", "q": "What output component is shown?", "opts": ["DC Motor", "Solenoid valve", "Brushless Motor", "Filament bulb"], "correct": [3], "why": "Produces light output. Very bright, low cost. Can be connected either way round, works with AC/DC circuits Warmer / Softer light tones. Can also be used as a crude heat source Not very energy efficient, produces a lot of waste heat Delicate and can burn out over time Generally cheaper per unit of light output (though LEDs have caught up massivly in recent years"}, {"kind": "mcq", "img": "images/rgb_led_2.png", "q": "What output component is shown?", "opts": ["LCD Display", "RGB LED", "LED Matrix Display", "SPDT Relay"], "correct": [1], "why": "Produces light when DC current passes from anode to cathode, but contains 3 separate coloured LEDs in one case. Come in 'common cathode' and 'common annode' versions (the 3 LEDs sharing a positive or ground connection) One way only. Brightness can be controlled through PWM. (pulse Width Modulation)"}, {"kind": "multi", "img": "images/spdt_relay_3.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Dishwashers, washing machines. Industrial equipment and machinery. Used a lot in automatic systems that interface electrical control with hydraulic or pneumatic power systems.", "Can move to specific angles or rotation, but is usually limited to maybe 180 - 250 degrees. A potentiometer is built into the motor and a gearbox which provides positional feedback, low speed and high torque. Require a PWM signal (or a micrcontroler) to provide positional instruction - Cannot just be connected to a battery and work.", "Radios, TVs, PA systems - Anywhere that needs to produce authentic sound", "Used where a low power,voltage or current circuit is required to turn on a high current/voltage circuit and provide electrical isolation. Smart plugs. Machinery attached to low voltage human interfaces. Cars, to control headlights, heated window, indicators and many other systems.", "Basically, RGB, or regular LEDs, but each LED has a unique microcontroller chip connected to a data line with a unique 'address'. This means each LED in a strip, line, grid can be controlled in colour, brightness or sequence by sending data to the LED strip. Has to be used with a microcontroller & code- Won't work without Data. Can produce incredibly advanced lighting patterns, graphics, and displays with code.", "An electro magnet, which when energised pulls a switch contact across, completing or breaking a circuit. Has the effect of isolating one circuit from another. Allows a low power circuit to control a high power circuit. Allows DC circuits to interface with AC circuits"], "correct": [3, 5], "why": "Answer: SPDT Relay"}, {"kind": "multi", "img": "images/solenoid_valve_4.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Used where a low power,voltage or current circuit is required to turn on a high current/voltage circuit and provide electrical isolation. Smart plugs. Machinery attached to low voltage human interfaces. Cars, to control headlights, heated window, indicators and many other systems.", "Calculators, Phones, Small electronic devices all the way up to TVs.", "A solenoid, but the linear actuator is attached to a hydraulic or pneumatic valve to control the flow of liquids or air.", "Dishwashers, washing machines. Industrial equipment and machinery. Used a lot in automatic systems that interface electrical control with hydraulic or pneumatic power systems.", "Produces sound from electrical current Can only produce one single tone, and cannot be made to vary it's 'noise'", "Produces light when DC current passes from anode to cathode. One way only. Brightness can be controlled through PWM. (pulse Width Modulation)"], "correct": [2, 3], "why": "Answer: Solenoid valve"}, {"kind": "multi", "img": "images/dc_motor_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Produces rotary movement from DC electrical current. High speed, but low torque. Often need to be coupled with a gearbox Need a driver if used with microcontroller. Can control speed via PWM Cannot pause, or easily turn to a specific angle. Hard", "Toys, Machinery, drills - Anything battery powered that requires non-complex motion.", "Can move in small, incremental 'steps'. Can move to exact angles. Hold positions. Vary speed. Reverse. A very controllable output. Can do continuous 360 Degree rotation Requires a microcontroller and driver circuit to operate. Will only move with specific sequenced pulses of electricity to the right coils in the right order", "Alarms, warning beepers.", "Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,", "Produces light when DC current passes from anode to cathode. One way only. Brightness can be controlled through PWM. (pulse Width Modulation)"], "correct": [0, 1], "why": "Answer: DC Motor"}, {"kind": "multi", "img": "images/loudspeaker_2.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,", "Basically, RGB, or regular LEDs, but each LED has a unique microcontroller chip connected to a data line with a unique 'address'. This means each LED in a strip, line, grid can be controlled in colour, brightness or sequence by sending data to the LED strip. Has to be used with a microcontroller & code- Won't work without Data. Can produce incredibly advanced lighting patterns, graphics, and displays with code.", "Essentially 7 (or more) LEDS arranged into a pattern that looks like the number 8. By selectivley lighting or not lighting these LEDs, and digit from 0 to 9 can be displayed, and some letters. There are also alphanumeric versions with more LEDs that can do advanced letters, characters Available as stand alone, or combined together. They require a driver chip to operate, or many outputs on a microcontroller.", "3D printers, Machinery. Precision robotics", "Produces sound from a varying electrical current. Requires a driver if connecting to a microcontroller. Can produce any sound or tone.", "Radios, TVs, PA systems - Anywhere that needs to produce authentic sound"], "correct": [4, 5], "why": "Answer: Loudspeaker"}, {"kind": "mcq", "img": "images/linear_actuator_1.png", "q": "What output component is shown?", "opts": ["SPDT Relay", "Resistive Element", "Linear Actuator", "Addressable LED (NeoPixel)"], "correct": [2], "why": "Converts DC current into long range linear movement, both forwards and backwards."}, {"kind": "multi", "img": "images/rgb_led_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Machinery. Aircraft wing flap actuators. Robotics.", "Small electronics (phone displays, TV pixels, notification light on phone. Disco and stage lighting. Mood lighting. Anywhere multiple colours are required from one light source.", "Produces light when DC current passes from anode to cathode, but contains 3 separate coloured LEDs in one case. Come in 'common cathode' and 'common annode' versions (the 3 LEDs sharing a positive or ground connection) One way only. Brightness can be controlled through PWM. (pulse Width Modulation)", "Games console controllers, Smart phones/watches. Provide what is known as 'haptic' feedback (touch rather than sound/light). Also used in machinery and factory processes (e.g. to shake, or agitate chemicals or components on a production line)", "Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,", "Basically, RGB, or regular LEDs, but each LED has a unique microcontroller chip connected to a data line with a unique 'address'. This means each LED in a strip, line, grid can be controlled in colour, brightness or sequence by sending data to the LED strip. Has to be used with a microcontroller & code- Won't work without Data. Can produce incredibly advanced lighting patterns, graphics, and displays with code."], "correct": [1, 2], "why": "Answer: RGB LED"}, {"kind": "multi", "img": "images/piezo_transducer_speaker_3.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["A grid (various sizes) of LEDs arranged such that any combination of LEDs can be lit up by applying power and ground to specific rows and columns. Essentially LEDs wired so they use a co-ordinate system to be illuminated. Requires a microcontroller or similar to operate", "Much smaller and more compact than a speaker and can be used in slim electronics like phones/laptops", "Produces sound from electrical current Can only produce one single tone, and cannot be made to vary it's 'noise'", "Bus and train stop displays. Crude advertising. Traffic / motorway warning signs that change their image depending on conditions.", "Dishwashers, washing machines. Industrial equipment and machinery. Used a lot in automatic systems that interface electrical control with hydraulic or pneumatic power systems.", "Produces sound from a varying electrical current. Requires a driver if connecting to a microcontroller. Can produce any sound or tone, though lower quality than speakers."], "correct": [1, 5], "why": "Answer: Piezo Transducer (speaker)"}, {"kind": "mcq", "img": "images/lcd_display_2.png", "q": "What output component is shown?", "opts": ["LCD Display", "DC Motor", "LED", "Piezo Transducer (speaker)"], "correct": [0], "why": "Produces text or graphical output. Anywhere from a couple of lines of text in 1 colour (monochrome), all the way up to full size, full colour displays used as TVs Requires a computer or microncotroller to operate and provide data to display"}, {"kind": "multi", "img": "images/addressable_led_neopixel_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Much smaller and more compact than a speaker and can be used in slim electronics like phones/laptops", "Small electronics (phone displays, TV pixels, notification light on phone. Disco and stage lighting. Mood lighting. Anywhere multiple colours are required from one light source.", "Basically, RGB, or regular LEDs, but each LED has a unique microcontroller chip connected to a data line with a unique 'address'. This means each LED in a strip, line, grid can be controlled in colour, brightness or sequence by sending data to the LED strip. Has to be used with a microcontroller & code- Won't work without Data. Can produce incredibly advanced lighting patterns, graphics, and displays with code.", "Advertising displays Club, disco lighting. Modern car headlights (with automatic dimming zones, or selective blanking (Teslas/Mercedes high end)", "Car headlights (Halogen, Xenon) - Oven lights (as LEDs wont survive the heat) Heaters for reptile containers. Used to be used for building lighting, but less common now due to efficiency.", "Produces text or graphical output. Anywhere from a couple of lines of text in 1 colour (monochrome), all the way up to full size, full colour displays used as TVs Requires a computer or microncotroller to operate and provide data to display"], "correct": [2, 3], "why": "Answer: Addressable LED (NeoPixel)"}, {"kind": "mcq", "img": "images/led_2.png", "q": "What output component is shown?", "opts": ["LED", "Solenoid", "Linear Actuator", "Brushless Motor"], "correct": [0], "why": "Produces light when DC current passes from anode to cathode. One way only. Brightness can be controlled through PWM. (pulse Width Modulation)"}, {"kind": "multi", "img": "images/brushless_motor_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Produces text or graphical output. Anywhere from a couple of lines of text in 1 colour (monochrome), all the way up to full size, full colour displays used as TVs Requires a computer or microncotroller to operate and provide data to display", "Much smaller and more compact than a speaker and can be used in slim electronics like phones/laptops", "Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,", "Produces rotary movement from DC electrical current. High speed, but low torque. Often need to be coupled with a gearbox Need a driver if used with microcontroller. Can control speed via PWM Cannot pause, or easily turn to a specific angle. Hard", "Robotics, machinery, RC cars.", "Drones, R/C cars/planes. Electric bikes. Electric cars"], "correct": [5], "why": "Answer: Brushless Motor"}, {"kind": "multi", "img": "images/dc_motor_with_reduction_gearbox_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Produces light when DC current passes from anode to cathode, but contains 3 separate coloured LEDs in one case. Come in 'common cathode' and 'common annode' versions (the 3 LEDs sharing a positive or ground connection) One way only. Brightness can be controlled through PWM. (pulse Width Modulation)", "A DC motor but with reduction or speed increasing gearbox attached to change to alter speed or toruqe characteristics", "Can move to specific angles or rotation, but is usually limited to maybe 180 - 250 degrees. A potentiometer is built into the motor and a gearbox which provides positional feedback, low speed and high torque. Require a PWM signal (or a micrcontroler) to provide positional instruction - Cannot just be connected to a battery and work.", "Produces rotary movement from DC electrical current. High speed, but low torque. Often need to be coupled with a gearbox Need a driver if used with microcontroller. Can control speed via PWM Cannot pause, or easily turn to a specific angle. Hard", "Drones, R/C cars/planes. Electric bikes. Electric cars", "Toys, Machinery, drills - Anything battery powered that requires non-complex motion, but requires a step up in torque or speed beyond what a motor on it's own can provide"], "correct": [1, 5], "why": "Answer: DC Motor with reduction gearbox"}, {"kind": "mcq", "img": "images/brushless_motor_2.png", "q": "What output component is shown?", "opts": ["Piezo Transducer (speaker)", "Servo Motor", "Linear Actuator", "Brushless Motor"], "correct": [3], "why": ""}, {"kind": "mcq", "img": "images/piezo_transducer_speaker_2.png", "q": "What output component is shown?", "opts": ["Piezo Transducer (speaker)", "Addressable LED (NeoPixel)", "RGB LED", "Solenoid valve"], "correct": [0], "why": "Produces sound from a varying electrical current. Requires a driver if connecting to a microcontroller. Can produce any sound or tone, though lower quality than speakers."}, {"kind": "multi", "img": "images/resistive_element_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Toys, Machinery, drills - Anything battery powered that requires non-complex motion, but requires a step up in torque or speed beyond what a motor on it's own can provide", "Calculators, Phones, Small electronic devices all the way up to TVs.", "An Electromagnetic coil is energised by passing current through it, attracts a magnetic component (usually a steel rod ) creating linear movement from DC current They can only produce strong force in one direction (the direction of the magnetic pull) - They are usually returned by a spring, and thus the return force is limited to the spring strength.", "Used anywhere electrical heating is required. Toasters, Ovens, Fan Heaters, Hair dryers, Dishwaser/washing machine (for warming water), Kettle.", "Can move to specific angles or rotation, but is usually limited to maybe 180 - 250 degrees. A potentiometer is built into the motor and a gearbox which provides positional feedback, low speed and high torque. Require a PWM signal (or a micrcontroler) to provide positional instruction - Cannot just be connected to a battery and work.", "Essentially a resistor. Restricts the flow of current, and dissipates it as heat (but designed to handle heat)."], "correct": [3, 5], "why": "Answer: Resistive Element"}, {"kind": "mcq", "img": "images/buzzer_2.png", "q": "What output component is shown?", "opts": ["Filament bulb", "Servo Motor", "Buzzer", "LCD Display"], "correct": [2], "why": "Produces sound from electrical current Can only produce one single tone, and cannot be made to vary it's 'noise'"}, {"kind": "multi", "img": "images/lcd_display_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Produces light when DC current passes from anode to cathode, but contains 3 separate coloured LEDs in one case. Come in 'common cathode' and 'common annode' versions (the 3 LEDs sharing a positive or ground connection) One way only. Brightness can be controlled through PWM. (pulse Width Modulation)", "Used anywhere electrical heating is required. Toasters, Ovens, Fan Heaters, Hair dryers, Dishwaser/washing machine (for warming water), Kettle.", "Bus and train stop displays. Machine electronics displays (e.g. lathe) where ruggedness and size is prioritised over prettiness) In the past - Calculators, VCRs, DVD players,", "Produces text or graphical output. Anywhere from a couple of lines of text in 1 colour (monochrome), all the way up to full size, full colour displays used as TVs Requires a computer or microncotroller to operate and provide data to display", "Toys, Machinery, drills - Anything battery powered that requires non-complex motion, but requires a step up in torque or speed beyond what a motor on it's own can provide", "Calculators, Phones, Small electronic devices all the way up to TVs."], "correct": [3, 5], "why": "Answer: LCD Display"}, {"kind": "mcq", "img": "images/stepper_motor_2.png", "q": "What output component is shown?", "opts": ["Servo Motor", "DC Motor", "Buzzer", "Stepper Motor"], "correct": [3], "why": "Can move in small, incremental 'steps'. Can move to exact angles. Hold positions. Vary speed. Reverse. A very controllable output. Can do continuous 360 Degree rotation Requires a microcontroller and driver circuit to operate. Will only move with specific sequenced pulses of electricity to the right coils in the right order"}, {"kind": "mcq", "img": "images/spdt_relay_3.png", "q": "What output component is shown?", "opts": ["Servo Motor", "Brushless Motor", "LED Matrix Display", "SPDT Relay"], "correct": [3], "why": "An electro magnet, which when energised pulls a switch contact across, completing or breaking a circuit. Has the effect of isolating one circuit from another. Allows a low power circuit to control a high power circuit. Allows DC circuits to interface with AC circuits"}, {"kind": "mcq", "img": "images/dpdt_relay_1.png", "q": "What output component is shown?", "opts": ["DPDT Relay", "Vibrating Motor", "SPDT Relay", "RGB LED"], "correct": [0], "why": "An electro magnet, which when energised pulls a switch contact across, completing or breaking a circuit. Has the effect of isolating one circuit from another. Allows a low power circuit to control a high power circuit. Allows DC circuits to interface with AC circuit"}, {"kind": "multi", "img": "images/led_matrix_display_3.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Passing DC current through a coil of wire generates an electromagnet which can be used to pick up objects", "An electro magnet, which when energised pulls a switch contact across, completing or breaking a circuit. Has the effect of isolating one circuit from another. Allows a low power circuit to control a high power circuit. Allows DC circuits to interface with AC circuit", "Can move in small, incremental 'steps'. Can move to exact angles. Hold positions. Vary speed. Reverse. A very controllable output. Can do continuous 360 Degree rotation Requires a microcontroller and driver circuit to operate. Will only move with specific sequenced pulses of electricity to the right coils in the right order", "A grid (various sizes) of LEDs arranged such that any combination of LEDs can be lit up by applying power and ground to specific rows and columns. Essentially LEDs wired so they use a co-ordinate system to be illuminated. Requires a microcontroller or similar to operate", "Radios, TVs, PA systems - Anywhere that needs to produce authentic sound", "Bus and train stop displays. Crude advertising. Traffic / motorway warning signs that change their image depending on conditions."], "correct": [3, 5], "why": "Answer: LED Matrix Display"}, {"kind": "mcq", "img": "images/led_matrix_display_1.jpg", "q": "What output component is shown?", "opts": ["DPDT Relay", "Resistive Element", "LED Matrix Display", "LED"], "correct": [2], "why": "A grid (various sizes) of LEDs arranged such that any combination of LEDs can be lit up by applying power and ground to specific rows and columns. Essentially LEDs wired so they use a co-ordinate system to be illuminated. Requires a microcontroller or similar to operate"}, {"kind": "multi", "img": "images/linear_actuator_2.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["An electro magnet, which when energised pulls a switch contact across, completing or breaking a circuit. Has the effect of isolating one circuit from another. Allows a low power circuit to control a high power circuit. Allows DC circuits to interface with AC circuits", "Produces light when DC current passes from anode to cathode. One way only. Brightness can be controlled through PWM. (pulse Width Modulation)", "Converts DC current into long range linear movement, both forwards and backwards.", "Machinery. Aircraft wing flap actuators. Robotics.", "Games console controllers, Smart phones/watches. Provide what is known as 'haptic' feedback (touch rather than sound/light). Also used in machinery and factory processes (e.g. to shake, or agitate chemicals or components on a production line)", "Radios, TVs, PA systems - Anywhere that needs to produce authentic sound"], "correct": [2, 3], "why": "Answer: Linear Actuator"}, {"kind": "mcq", "img": "images/servo_motor_3.png", "q": "What output component is shown?", "opts": ["Linear Actuator", "Resistive Element", "Filament bulb", "Servo Motor"], "correct": [3], "why": "Can move to specific angles or rotation, but is usually limited to maybe 180 - 250 degrees. A potentiometer is built into the motor and a gearbox which provides positional feedback, low speed and high torque. Require a PWM signal (or a micrcontroler) to provide positional instruction - Cannot just be connected to a battery and work."}, {"kind": "multi", "img": "images/filament_bulb_1.png", "q": "Which statements apply to this output? (Select ALL that apply)", "opts": ["Robotics, machinery, RC cars.", "Produces light when DC current passes from anode to cathode. One way only. Brightness can be controlled through PWM. (pulse Width Modulation)", "An Electromagnetic coil is energised by passing current through it, attracts a magnetic component (usually a steel rod ) creating linear movement from DC current They can only produce strong force in one direction (the direction of the magnetic pull) - They are usually returned by a spring, and thus the return force is limited to the spring strength.", "Machinery. Aircraft wing flap actuators. Robotics.", "Car headlights (Halogen, Xenon) - Oven lights (as LEDs wont survive the heat) Heaters for reptile containers. Used to be used for building lighting, but less common now due to efficiency.", "Produces light output. Very bright, low cost. Can be connected either way round, works with AC/DC circuits Warmer / Softer light tones. Can also be used as a crude heat source Not very energy efficient, produces a lot of waste heat Delicate and can burn out over time Generally cheaper per unit of light output (though LEDs have caught up massivly in recent years"], "correct": [4, 5], "why": "Answer: Filament bulb"}, {"kind": "mcq", "img": "images/vibrating_motor_1.png", "q": "What output component is shown?", "opts": ["LCD Display", "Vibrating Motor", "Stepper Motor", "Resistive Element"], "correct": [1], "why": "Just a DC motor (usually) with an off centre mass attached to it. This causes an imbalance when the motor spins, causing the unit to vibrate."}]};
+
+document.getElementById("title").textContent = RAW.title;
+document.getElementById("subtitle").textContent = RAW.subtitle;
+
+// --- Scoring state ---
+let attempted = 0;
+let correct = 0;
+const status = {};
+
+function updateScoreUI(totalQuestions) {
+  const remaining = totalQuestions - attempted;
+  const pct = attempted === 0 ? 0 : Math.round((correct / attempted) * 100);
+
+  const nowEl = document.getElementById("scoreNow");
+  const attEl = document.getElementById("scoreAttempted");
+  const pctEl = document.getElementById("scorePct");
+  const remEl = document.getElementById("scoreRemaining");
+
+  if (nowEl) nowEl.textContent = correct;
+  if (attEl) attEl.textContent = attempted;
+  if (pctEl) pctEl.textContent = pct;
+  if (remEl) remEl.textContent = remaining;
+  // Float: keep it simple (re-render text)
+  const floatEl = document.getElementById("scoreFloat");
+  if (!floatEl) return;
+  if (remaining === 0) {
+    floatEl.innerHTML = `<b>Final score</b> ${correct}/${attempted} • ${pct}%`;
+  } else {
+    floatEl.innerHTML = `<b>Score</b> ${correct}/${attempted} • ${pct}%`;
+  }
+}
+
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuiz() {
+  const qs = shuffle(RAW.questions);
+  updateScoreUI(qs.length);
+  const quizEl = document.getElementById("quiz");
+  quizEl.innerHTML = "";
+
+  qs.forEach((q, idx) => {
+    const optObjs = q.opts.map((text, i) => ({ text, isCorrect: q.correct.includes(i) }));
+    const shuffled = shuffle(optObjs);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const qid = `q_${idx}`;
+    status[qid] = { attempted:false, correct:false };
+    const optWrapId = `opts_${qid}`;
+
+    card.innerHTML = `
+      <div class="qhead">
+        <div class="qnum">Q${idx+1}. ${q.q}</div>
+        <div class="pill">${q.kind === "mcq" ? "ID" : "STATEMENTS"}</div>
+      </div>
+
+      <div class="prompt">
+        ${q.img ? `<img src="${q.img}" alt="Prompt image"/>` : `<div class="muted">No image provided for this row.</div>`}
+      </div>
+
+      <div class="opts" id="${optWrapId}"></div>
+
+      <div class="actions">
+        <button id="check_${qid}">Check answer</button>
+        <button class="secondary" id="reset_${qid}">Reset</button>
+      </div>
+
+      <div class="feedback" id="fb_${qid}"></div>
+
+      <details style="margin-top:10px;">
+        <summary class="muted">Why? (teacher hint)</summary>
+        <div class="muted" style="margin-top:6px;">${q.why || ""}</div>
+      </details>
+    `;
+
+    const optsEl = card.querySelector("#" + optWrapId);
+
+    shuffled.forEach((o, oi) => {
+      const optId = `${qid}_opt_${oi}`;
+      const lab = document.createElement("label");
+      lab.className = "opt";
+      lab.setAttribute("for", optId);
+      lab.innerHTML = `
+        <input type="${q.kind === "mcq" ? "radio" : "checkbox"}"
+               name="${qid}"
+               id="${optId}"
+               data-correct="${o.isCorrect ? "1" : "0"}" />
+        <div>${o.text}</div>
+      `;
+      optsEl.appendChild(lab);
+    });
+
+    const fb = card.querySelector("#fb_" + qid);
+    const btnCheck = card.querySelector("#check_" + qid);
+    const btnReset = card.querySelector("#reset_" + qid);
+
+    function reset() {
+      // If this question was already checked, roll back its contribution to the score
+      if (status[qid] && status[qid].attempted) {
+        attempted -= 1;
+        if (status[qid].correct) correct -= 1;
+        status[qid] = { attempted:false, correct:false };
+        updateScoreUI(qs.length);
+      }
+
+      fb.textContent = "";
+      fb.className = "feedback";
+      card.querySelectorAll("label.opt").forEach(l => l.classList.remove("correct","wrong"));
+      card.querySelectorAll("input").forEach(inp => inp.checked = false);
+      btnCheck.disabled = false;
+    }
+
+    btnReset.addEventListener("click", reset);
+
+    btnCheck.addEventListener("click", () => {
+      const inputs = Array.from(card.querySelectorAll("input"));
+      const labels = Array.from(card.querySelectorAll("label.opt"));
+
+      let allGood = true;
+      inputs.forEach((inp, i) => {
+        const should = inp.dataset.correct === "1";
+        const chose = inp.checked;
+        if (should !== chose) allGood = false;
+      });
+
+      inputs.forEach((inp, i) => {
+        const should = inp.dataset.correct === "1";
+        const chose = inp.checked;
+        if (should) labels[i].classList.add("correct");
+        if (chose && !should) labels[i].classList.add("wrong");
+      });
+
+      // Update score only the first time this question is checked
+      if (status[qid] && !status[qid].attempted) {
+        status[qid].attempted = true;
+        status[qid].correct = allGood;
+        attempted += 1;
+        if (allGood) correct += 1;
+        updateScoreUI(qs.length);
+      }
+
+      if (allGood) {
+        fb.textContent = "✅ Correct!";
+        fb.className = "feedback good";
+      } else {
+        fb.textContent = "❌ Not quite — correct options are highlighted in green.";
+        fb.className = "feedback bad";
+      }
+      btnCheck.disabled = true;
+    });
+
+    quizEl.appendChild(card);
+  });
+}
+
+buildQuiz();
+// Ensure score UI updates once the floating score box exists
+window.addEventListener('DOMContentLoaded', () => updateScoreUI(RAW.questions.length));
+
+document.getElementById("btnNew").addEventListener("click", () => buildQuiz());
+
+document.getElementById("btnReveal").addEventListener("click", () => {
+  const ok = confirm("Teacher mode: reveal correct answers on all questions?");
+  if (!ok) return;
+  document.querySelectorAll("input[data-correct='1']").forEach(inp => { inp.checked = true; });
+});
+</script>
+
+<div class="scorefloat" id="scoreFloat" aria-live="polite">
+  <b>Score</b> <span id="scoreNow2">0</span>/<span id="scoreAttempted2">0</span>
+  • <span id="scorePct2">0</span>%
+</div>
+
+</body>
+</html>
